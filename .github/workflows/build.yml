@@ -4,11 +4,16 @@ jobs:
   build:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: cargo build --release
-        env:
-          RUSTFLAGS: -C target-feature=+crt-static
+      - name: Collect program and runtime files
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory dist | Out-Null
+          Copy-Item target/release/player.exe dist
+          $vs = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -property installationPath
+          Copy-Item "$vs\VC\Redist\MSVC\*\x64\Microsoft.VC*.CRT\*.dll" dist -Force
       - uses: actions/upload-artifact@v4
         with:
           name: player
-          path: target/release/player.exe
+          path: dist
