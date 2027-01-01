@@ -1,0 +1,15 @@
+[package]
+name = "player"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+slint = { version = "=1.19.1", features = ["unstable-winit-030"] }
+skia-safe = { version = "0.157", features = ["textlayout"] }
+image = { version = "0.25", default-features = false, features = ["gif"] }
+zip = "2"
+roxmltree = "0.20"
+rfd = "0.15"
+
+[profile.dev.package.player]
+opt-level = 3
